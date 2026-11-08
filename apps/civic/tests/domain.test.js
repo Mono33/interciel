@@ -57,3 +57,14 @@ test('new sessions share no concern state', () => {
   assert.equal(emptyConcern().account, '');
   assert.equal(emptyConcern().reviewed, false);
 });
+
+test('collection search finds topics in a question without generating an assessment', async () => {
+  const { searchCollection } = await import('../public/assets/domain.js');
+  assert.deepEqual(searchCollection('What does EQUALITY mean?'), [{route:'law/article-3',label:'Equality · Article 3'}]);
+  assert.deepEqual(searchCollection('I want help with housing').map(x=>x.route), ['concern']);
+  assert.deepEqual(searchCollection('law changes').map(x=>x.route), ['law/article-3','changes']);
+  assert.deepEqual(searchCollection('How can I participate?').map(x=>x.route), ['consultations']);
+  for (const query of ['', '   ', '...', 'unlisted topic', 'homework']) assert.deepEqual(searchCollection(query), []);
+  assert.deepEqual(searchCollection('<img src=x onerror=alert(1)>'), []);
+  assert.ok(searchCollection('equality housing').every(x=>Object.keys(x).join(',')==='route,label'));
+});

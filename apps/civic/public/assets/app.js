@@ -1,4 +1,4 @@
-import { DESTINATIONS, SOURCES, sourceUrl, emptyConcern, canContinue, routeIds, createDraft, escapeHTML as esc } from './domain.js';
+import { DESTINATIONS, searchCollection, SOURCES, sourceUrl, emptyConcern, canContinue, routeIds, createDraft, escapeHTML as esc } from './domain.js';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
@@ -31,13 +31,15 @@ let concern = emptyConcern();
 let lawTab = 'overview';
 let directoryFilter = 'all';
 let quizAnswer = null;
+let conversation = [];
+let composerText = '';
 let toastTimer;
 
 function currentRoute() {
   const value = location.hash.replace(/^#\/?/, '') || 'home';
   return Object.hasOwn(titles, value) || value === 'law/article-3' ? value : 'home';
 }
-const navLink = (route, mobile = false) => `<a href="#/${route}" class="nav-link ${currentRoute().split('/')[0] === route ? 'active' : ''}" ${currentRoute().split('/')[0] === route ? 'aria-current="page"' : ''}>${icon(route)}<span>${mobile ? ({home:'Home',law:'Learn',concern:'Concern',changes:'Changes',consultations:'Participate'})[route] : titles[route]}</span>${mobile ? '' : '<span class="nav-dot"></span>'}</a>`;
+const navLink = (route) => `<a href="#/${route}" class="nav-link ${currentRoute().split('/')[0] === route ? 'active' : ''}" ${currentRoute().split('/')[0] === route ? 'aria-current="page"' : ''}>${icon(route)}<span>${titles[route]}</span></a>`;
 function sourceLink(id, label = 'Open official source') {
   return `<a class="source-link" href="${sourceUrl(id)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon('external')}</a>`;
 }
@@ -54,25 +56,28 @@ function render() {
   const route = currentRoute();
   document.title = `${titles[route] || 'Equality · Article 3'} · Interciel`;
   document.querySelector('#app').innerHTML = `
-    <aside class="sidebar"><a href="#/home" class="brand"><img src="/assets/mark.svg" alt="" width="39" height="39"><span>interciel<span class="brand-ai">.ai</span></span></a><div class="branch-label">CIVIC & RIGHTS</div>
-      <nav aria-label="Main navigation">${['home',...DESTINATIONS].map(r => navLink(r)).join('')}</nav>
-      <div class="sidebar-bottom"><div class="privacy-note">${icon('lock')}<div><strong>Your space to understand.</strong><p>No account needed.<br>Your choices stay yours.</p></div></div><a href="#/about" class="about-link">About this preview ${icon('arrow')}</a><div class="build-label"><span class="status-dot"></span> LOCAL PREVIEW · M1</div></div>
-    </aside>
-    <div class="workspace"><header class="topbar"><a href="#/home" class="mobile-brand"><img src="/assets/mark.svg" alt="" width="30" height="30">interciel.ai</a><div class="top-context"><span>Civic & Rights</span><span>/</span><strong>${titles[route] || 'Know the law'}</strong></div><div class="top-actions"><span class="locale">${icon('globe')} Italy · English</span><button class="text-button" data-action="clear">Clear session</button></div></header>
+    <div class="workspace">
+      <header class="topbar"><a href="#/home" class="brand" aria-label="Inter Ciel home"><img src="/assets/interciel-logo.png" alt="Inter Ciel · interciel.ai" width="230" height="70"></a><div class="top-actions"><div class="branch-context"><strong>Civic & Rights</strong><span>Italy · English</span></div><button class="text-button" data-action="clear">Clear session</button></div></header>
+      <nav class="primary-nav" aria-label="Main navigation">${DESTINATIONS.map(r => navLink(r)).join('')}</nav>
       <main id="main" tabindex="-1">${route === 'home' ? homePage() : route === 'law' ? lawPage() : route === 'law/article-3' ? articlePage() : route === 'concern' ? concernPage() : route === 'changes' ? changesPage() : route === 'consultations' ? consultationsPage() : aboutPage()}</main>
-      <footer class="footer"><span>interciel.ai <span class="footer-separator">/</span> Understanding comes first.</span><a href="#/about">Preview scope & privacy</a></footer>
+      <footer class="footer"><a href="#/home">Inter Ciel · Understanding comes first.</a><a href="#/about">Local preview · Scope & privacy</a></footer>
     </div>
-    <nav class="mobile-nav" aria-label="Mobile navigation">${['home',...DESTINATIONS].map(r=>navLink(r,true)).join('')}</nav>
-    <dialog id="clear-dialog"><div class="dialog-content"><span class="icon-box">${icon('lock')}</span><h2>Clear this session?</h2><p>Your account and draft will be erased from this tab. Files you already downloaded remain on your device.</p><div class="actions"><button class="button secondary" data-action="cancel-clear">Keep working</button><button class="button" data-action="confirm-clear">Clear session</button></div></div></dialog>`;
+    <dialog id="clear-dialog" aria-labelledby="clear-title"><div class="dialog-content"><span class="icon-box">${icon('lock')}</span><h2 id="clear-title">Clear this session?</h2><p>Your conversation, account and draft will be erased from this tab. Files you already downloaded remain on your device.</p><div class="actions"><button class="button secondary" data-action="cancel-clear">Keep working</button><button class="button" data-action="confirm-clear">Clear session</button></div></div></dialog>`;
   bindEvents();
 }
 
+function conversationView() {
+  return conversation.map(({ question, matches }) => `<div class="conversation-turn"><p class="user-message"><span class="message-label">You</span>${esc(question)}</p><div class="collection-message"><span class="message-label">Collection search · no AI</span><p>${matches.length ? 'Here are starting points in this preview. These links are topic matches, not an assessment of your situation.' : 'There is no matching topic in this small collection yet. You can still explore any of the four destinations above.'}</p>${matches.map(({ route, label }) => `<a class="search-result" href="#/${route}">${label}${icon('arrow')}</a>`).join('')}</div></div>`).join('');
+}
 function homePage() {
-  const cards = DESTINATIONS.map((r,i)=>`<a class="destination-card ${r}" href="#/${r}"><div class="card-top"><span class="icon-box">${icon(r)}</span><span class="card-number">0${i+1}</span></div><h2>${titles[r]}</h2><p>${descriptions[r]}</p><div class="card-bottom"><span>${['A place to learn','A guide to your options','Selected coverage','A place to participate'][i]}</span>${icon('arrow')}</div></a>`).join('');
-  return `<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="hero-line"></span> YOUR RIGHTS. YOUR UNDERSTANDING.</div><h1>Your rights.<br>A clearer way forward.</h1><p>Understand the law. Explore your options.<br>Take part in the decisions that shape your life.</p><a href="#/law" class="button mint">Start exploring ${icon('arrow')}</a></div><div class="orb-scene" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb"><svg viewBox="0 0 300 300"><defs><linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a0fff2"/><stop offset="1" stop-color="#6388ff"/></linearGradient></defs><path d="M15 161C90 100 155 213 285 132" fill="none" stroke="url(#wave)" stroke-width="4"/><path d="M18 172C95 116 163 218 280 146" fill="none" stroke="#96dfff" stroke-width="1" opacity=".55"/></svg></div><span class="orb-caption">CLARITY STARTS WITH A QUESTION</span></div></section>
-    <section class="section"><div class="section-heading"><div><div class="eyebrow">FOUR WAYS TO BEGIN</div><h2>What brings you here?</h2></div><span class="subtle">Learn, explore, or take a next step.</span></div><div class="destination-grid">${cards}</div></section>
-    <section class="discovery-row"><div class="featured-topic"><div class="eyebrow">A GOOD PLACE TO START</div><h2>What does equality<br>mean in everyday life?</h2><p>Explore Article 3 of the Italian Constitution, one idea at a time.</p><a href="#/law/article-3" class="inline-link">Explore Article 3 ${icon('arrow')}</a><span class="large-three" aria-hidden="true">3</span></div><div class="find-panel"><span class="icon-box soft">${icon('search')}</span><h2>Find a starting point</h2><p>Search the topics and destinations in this first collection.</p><label class="search-field">${icon('search')}<input id="collection-search" type="search" placeholder="Try equality, housing, participation…" aria-label="Search this collection" autocomplete="off"></label><div id="search-results" aria-live="polite"></div><p class="fine">A curated collection. AI chat and voice are not connected yet.</p></div></section>
-    <div class="trust-line">${icon('law')} Original sources, visible context. ${icon('lock')} Your account stays in this tab.</div>`;
+  return `<section class="conversation-home" aria-labelledby="welcome-title">
+    <div class="welcome"><div class="eyebrow">YOUR RIGHTS. YOUR UNDERSTANDING.</div><h1 id="welcome-title">What would you like<br>to understand?</h1><p>Your rights. Your questions. Your next step.</p></div>
+    <div id="conversation" class="conversation" role="log" aria-label="Collection conversation" aria-live="polite">${conversationView()}</div>
+    <form id="conversation-form" class="composer"><label for="collection-search">Find a starting point</label><textarea id="collection-search" rows="2" maxlength="500" placeholder="Try equality, housing, or participation…" aria-describedby="composer-note">${esc(composerText)}</textarea><div class="composer-actions"><span>${icon('lock')} Only in this tab</span><button class="button" type="submit">Explore ${icon('arrow')}</button></div></form>
+    <p id="composer-note" class="composer-note">AI chat is not connected yet. This preview searches its existing topics.</p>
+    <a href="#/law/article-3" class="suggested-topic">A place to begin: <strong>What does equality mean?</strong> ${icon('arrow')}</a>
+    <div class="voice-preview"><button class="voice-control" type="button" disabled aria-label="Voice unavailable: not connected yet"><span class="orb" aria-hidden="true"><svg viewBox="0 0 300 300"><path d="M15 161C90 100 155 213 285 132" fill="none" stroke="#e8ddff" stroke-width="5"/><path d="M18 172C95 116 163 218 280 146" fill="none" stroke="#c9b5ff" stroke-width="2"/></svg></span></button><span><strong>A space for your voice</strong><small>Not connected yet</small></span></div>
+  </section>`;
 }
 
 function lawPage() {
@@ -109,7 +114,7 @@ function consultationsPage() {
 }
 
 function aboutPage() {
-  return `<div class="page-intro"><div class="eyebrow">LOCAL PREVIEW · MILESTONE 1</div><h1>A foundation you can test.</h1><p>Four permanent destinations. Two connected journeys.<br>Built around the Interciel V3.1 vision.</p></div><div class="about-grid"><section class="panel"><h2>Working in this version</h2><ul class="plain-list"><li>Desktop and mobile navigation across all four destinations.</li><li>Article 3: explanation, original Italian text, authority context and a reflection question.</li><li>A five-step concern guide with editable, downloadable drafts.</li><li>A historical legal-change example and official consultation directories.</li><li>Local session clearing and source metadata.</li></ul></section><section class="panel"><h2>What comes next</h2><ol class="plain-list"><li>Review your frontend feedback and validate the content with a qualified reviewer.</li><li>Add reviewed Italian and French interfaces and explanations.</li><li>Connect a source registry and tested AI responses, then push-to-talk.</li><li>Expand concern routes, changes and consultation coverage progressively.</li></ol></section></div><section class="panel privacy-panel"><h2>Your information in this preview</h2><p>Text you enter stays in JavaScript memory in this tab. There is no account, analytics, browser storage, incident API, AI provider or automatic external submission. Refreshing the page clears the account and draft. Clearing the session also resets the reflection answer and filters. Downloaded files remain on your device.</p><p>Opening an official link takes you to an external website with its own privacy terms. No account text is included in those links.</p><p>English is the first implemented interface language. Explanations and service descriptions are editorial drafts, not professionally approved guidance. A source-check date is not an expert-review date.</p><button class="button secondary" data-action="clear">Clear this session</button></section>`;
+  return `<div class="page-intro"><div class="eyebrow">LOCAL PREVIEW · MILESTONE 1.1</div><h1>A foundation you can test.</h1><p>Four permanent destinations. Two connected journeys.<br>Built around the Interciel V3.1 vision.</p></div><div class="about-grid"><section class="panel"><h2>Working in this version</h2><ul class="plain-list"><li>Desktop and mobile navigation across all four destinations.</li><li>Article 3: explanation, original Italian text, authority context and a reflection question.</li><li>A five-step concern guide with editable, downloadable drafts.</li><li>A historical legal-change example and official consultation directories.</li><li>Local session clearing and source metadata.</li></ul></section><section class="panel"><h2>What comes next</h2><ol class="plain-list"><li>Review your frontend feedback and validate the content with a qualified reviewer.</li><li>Add reviewed Italian and French interfaces and explanations.</li><li>Connect a source registry and tested AI responses, then push-to-talk.</li><li>Expand concern routes, changes and consultation coverage progressively.</li></ol></section></div><section class="panel privacy-panel"><h2>Your information in this preview</h2><p>Conversation text, your account and draft stay in JavaScript memory in this tab. There is no account, analytics, browser storage, incident API, AI provider or automatic external submission. Refreshing the page clears the conversation, account and draft. Clearing the session also resets the reflection answer and filters. Downloaded files remain on your device.</p><p>Opening an official link takes you to an external website with its own privacy terms. No account text is included in those links.</p><p>English is the first implemented interface language. Explanations and service descriptions are editorial drafts, not professionally approved guidance. A source-check date is not an expert-review date.</p><button class="button secondary" data-action="clear">Clear this session</button></section>`;
 }
 
 function bindEvents() {
@@ -139,11 +144,15 @@ function bindEvents() {
   }
   document.querySelectorAll('input[name="safe"],input[name="kind"]').forEach(el=>el.addEventListener('change',()=>{concern[el.name]=el.value;render();document.querySelector(`input[name="${el.name}"][value="${el.value}"]`).focus();}));
   const search=document.querySelector('#collection-search');
-  if(search)search.addEventListener('input',()=>{
-    const q=search.value.trim().toLowerCase();
-    const entries=[['law/article-3','Equality · Article 3','equality constitution rights law article 3'],['concern','Explore a concern','housing work discrimination concern help'],['changes','A constitutional change','changes environment amendment'],['consultations','Participation directories','consultations public decisions participation']];
-    const matches=q?entries.filter(e=>`${e[1]} ${e[2]}`.toLowerCase().includes(q)):[];
-    document.querySelector('#search-results').innerHTML=q?(matches.length?matches.map(([r,label])=>`<a class="search-result" href="#/${r}">${label}${icon('arrow')}</a>`).join(''):'<p class="fine">No matching entry in this first collection. Try one of the four destinations above.</p>'):'';
+  search?.addEventListener('input',()=>{composerText=search.value;});
+  document.querySelector('#conversation-form')?.addEventListener('submit',event=>{
+    event.preventDefault();
+    const question=search.value.trim();
+    if(!question){search.focus();return;}
+    conversation.push({question,matches:searchCollection(question)});
+    composerText='';search.value='';
+    const log=document.querySelector('#conversation');
+    log.innerHTML=conversationView();log.scrollTop=log.scrollHeight;search.focus();
   });
 }
 
@@ -157,13 +166,13 @@ function action(name) {
   if(name==='clear')document.querySelector('#clear-dialog').showModal();
   if(name==='cancel-clear')document.querySelector('#clear-dialog').close();
   if(name==='confirm-clear'){
-    concern=emptyConcern();lawTab='overview';directoryFilter='all';quizAnswer=null;
-    if(currentRoute()==='home')render();else location.hash='/home';
+    concern=emptyConcern();lawTab='overview';directoryFilter='all';quizAnswer=null;conversation=[];composerText='';
+    if(currentRoute()==='home'){render();focusMain();}else location.hash='/home';
     showToast('Session cleared. Downloaded files remain on your device.');
   }
   if(name==='download' && concern.reviewed && concern.draft!==null){
     const blob=new Blob([concern.draft],{type:'text/plain;charset=utf-8'});
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='interciel-personal-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='interciel-personal-draft.txt';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     showToast('Download requested. Nothing has been submitted.');
   }
 }
@@ -171,5 +180,5 @@ function showToast(text){const el=document.querySelector('#toast');el.textConten
 function focusMain(){document.querySelector('#main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();focusMain();});
 window.addEventListener('hashchange',()=>{render();focusMain();});
-window.addEventListener('pageshow',event=>{if(event.persisted){concern=emptyConcern();quizAnswer=null;render();}});
+window.addEventListener('pageshow',event=>{if(event.persisted){concern=emptyConcern();quizAnswer=null;conversation=[];composerText='';lawTab='overview';directoryFilter='all';render();}});
 render();

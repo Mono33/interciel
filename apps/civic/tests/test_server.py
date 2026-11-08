@@ -27,7 +27,7 @@ class PreviewBoundaryTests(unittest.TestCase):
             return response.status, dict(response.getheaders()), response.read()
 
     def test_public_app_and_assets_are_served(self):
-        for path in ['/', '/assets/app.js', '/assets/domain.js', '/assets/styles.css', '/assets/mark.svg', '/health']:
+        for path in ['/', '/assets/app.js', '/assets/domain.js', '/assets/styles.css', '/assets/interciel-logo.png', '/health']:
             with self.subTest(path=path):
                 status, headers, body = self.request(path)
                 self.assertEqual(status, 200)

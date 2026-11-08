@@ -28,7 +28,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return
         route = unquote(urlsplit(self.path).path)
         if route == "/health":
-            body, content_type = b'{"status":"ok","milestone":"M1","mode":"local-preview"}', "application/json"
+            body, content_type = b'{"status":"ok","milestone":"M1.1","mode":"local-preview"}', "application/json"
         else:
             relative = "index.html" if route == "/" else route.lstrip("/")
             path = (PUBLIC / relative).resolve()
@@ -53,7 +53,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8088)
+    parser.add_argument("--port", type=int, default=8089)
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), PreviewHandler) as server:
         print(f"Interciel Civic preview: http://127.0.0.1:{server.server_port}", flush=True)

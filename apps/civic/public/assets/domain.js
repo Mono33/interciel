@@ -34,3 +34,18 @@ export function createDraft(c, labels) {
 export function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+// Keyword navigation only; no incident classification or generated advice.
+const COLLECTION = [
+  { route: 'law/article-3', label: 'Equality · Article 3', terms: ['equality', 'constitution', 'rights', 'law', 'article 3', 'dignity'] },
+  { route: 'concern', label: 'Raise a concern', terms: ['housing', 'work', 'discrimination', 'concern', 'help', 'report'] },
+  { route: 'changes', label: 'Law changes · a historical example', terms: ['changes', 'environment', 'amendment'] },
+  { route: 'consultations', label: 'Public consultations · official directories', terms: ['consultations', 'public decisions', 'participation', 'participate'] }
+];
+export function searchCollection(query) {
+  const words = String(query).toLowerCase().match(/[a-z0-9]+/g) || [];
+  const normalized = ` ${words.join(' ')} `;
+  if (!words.length) return [];
+  return COLLECTION.filter(entry => entry.terms.some(term => normalized.includes(` ${term} `)))
+    .map(({ route, label }) => ({ route, label }));
+}

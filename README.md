@@ -1,3 +1,5 @@
+> **Interciel development:** the Civic & Rights application is in [`apps/civic`](apps/civic/README.md). See [`INTERCIEL.md`](INTERCIEL.md) for launch commands, preservation checks and the public/private boundary. The inherited Jarvis documentation follows.
+
 # 🤖 Jarvis — assistant vocal local
 
 *[English version](README.en.md)*

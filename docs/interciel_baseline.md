@@ -2,7 +2,7 @@
 
 Inherited reference: `5be1c2de654d8f3b44c34c9234d971f6e9653d8a`.
 
-All inherited source features remain in this repository. No tool implementation was changed or removed. The separate `../interciel_civic` application is the first public-facing local frontend; this repository remains the private Studio adaptation source. Nothing has been committed or pushed during this milestone.
+All inherited source features remain in this repository. No tool implementation was changed or removed. At M1, `../interciel_civic` was a separate public-facing local frontend and no checkpoint had been committed. M1.1 brings that application into this repository at `apps/civic/` and creates local checkpoints. The inherited Jarvis application remains the private Studio adaptation source; the public app does not import it. See [the M1.1 record](interciel_m1_1.md).
 
 ## Reproducible preservation check
 
