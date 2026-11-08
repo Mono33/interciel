@@ -1,13 +1,12 @@
 // Pure domain functions: safe to test without a browser or an AI provider.
 export const DESTINATIONS = ['law', 'concern', 'changes', 'consultations'];
-export const SOURCES = Object.freeze({
-  article3: { title: 'Senato della Repubblica · Articolo 3', url: 'https://www.senato.it/istituzione/la-costituzione/principi-fondamentali/articolo-3', jurisdiction: 'IT', checkedAt: '2026-11-07', reviewStatus: 'pending', reviewedAt: null },
-  environment: { title: 'Gazzetta Ufficiale · L. cost. 11 febbraio 2022, n. 1', url: 'https://www.gazzettaufficiale.it/eli/id/2022/02/22/22G00019/sg', jurisdiction: 'IT', checkedAt: '2026-11-07', reviewStatus: 'pending', reviewedAt: null },
-  unar: { title: 'UNAR · Contact Center', url: 'https://unar.pcm.gov.it/portale/contact-center', jurisdiction: 'IT', checkedAt: '2026-11-07', checkMethod: 'official-search-index', reviewStatus: 'pending', reviewedAt: null },
-  eu: { title: 'European Commission · Have your say', url: 'https://have-your-say.ec.europa.eu/', jurisdiction: 'EU', checkedAt: '2026-11-07', reviewStatus: 'pending', reviewedAt: null },
-  italy: { title: 'Governo italiano · Consultazione', url: 'https://www.consultazione.gov.it/it/', jurisdiction: 'IT', checkedAt: '2026-11-07', reviewStatus: 'pending', reviewedAt: null },
-  emergency: { title: 'Ministero degli Affari Esteri · Servizio 112', url: 'https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/assistenzaconsolare/servizio-112/', jurisdiction: 'EU', checkedAt: '2026-11-07', reviewStatus: 'pending', reviewedAt: null }
-});
+export let SOURCES = Object.freeze({});
+export let CONTENT = null;
+export function installContent(data) {
+  if(data.schemaVersion!==1 || !data.version || !data.sources || !data.articles?.article3) throw new Error('Unsupported content registry');
+  CONTENT=data;
+  SOURCES=Object.freeze(data.sources);
+}
 export function sourceUrl(id) {
   if (!Object.hasOwn(SOURCES, id)) throw new Error('Unknown source ID');
   return SOURCES[id].url;
@@ -25,7 +24,7 @@ export function canContinue(c) {
 }
 export function routeIds(c) {
   // Descriptive directory entry only; no assessment of the user's narrative.
-  if (!c.adult || c.safe !== 'yes') return [];
+  if (!c.adult || c.safe !== 'yes' || SOURCES.unar?.status !== 'active' || CONTENT?.concernRoutes.unar.status !== 'active') return [];
   return ['unequal', 'unsure'].includes(c.kind) ? ['unar'] : [];
 }
 export function createDraft(c, labels) {

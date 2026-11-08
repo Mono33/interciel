@@ -1,54 +1,49 @@
 # Interciel development
 
-The public Civic & Rights preview lives in **`apps/civic/`**. The inherited Jarvis code remains in place for later private Studio adaptation. They are separate applications: Civic imports no Jarvis modules, uses no Jarvis credentials and calls no desktop tools.
+The public Civic & Rights application is at **`apps/civic/`**. It now has a versioned content registry and a server-side OpenAI text-conversation adapter. The original Jarvis application remains in place for future private Studio adaptation; Civic imports none of its tools or credentials.
 
-## Run the Civic preview
+## Run the current application
 
-From the repository root, use the existing environment:
+From this repository:
 
 ```sh
-source .venv/bin/activate
-python apps/civic/server.py --port 8089
+.venv/bin/python apps/civic/server.py --port 8089
 ```
 
-Open **http://127.0.0.1:8089**. Keep the terminal open; Control-C stops the preview. The Civic app itself only needs Python 3.10+ standard library, so `python3 apps/civic/server.py --port 8089` also works without activating the environment. No API key, Node build, database or dependency installation is needed to run it.
+Open http://127.0.0.1:8089. Python 3.10+ standard library is sufficient; `python3` also works without the virtual environment. If an older server occupies 8089, stop it with Control-C or use `--port 8090`. The M2 implementation preview is running at **http://127.0.0.1:8090**.
 
-Use a narrow browser window or responsive mode to test the mobile layout. This loopback preview is accessible only on this computer, not from a separate phone. If port 8089 is occupied, select a free port with `--port`. The older sibling preview on port 8088 is not the canonical application.
+## Enable real text conversation
+
+Run in your own terminal; never paste the key into chat:
+
+```sh
+.venv/bin/python apps/civic/setup_openai.py
+```
+
+The hidden prompt saves the key only in the ignored `apps/civic/.env` file. Restart the server and reload the browser afterward. Sol (`gpt-6.1-sol`) is the default; Astra (`gpt-6-astra`) is selectable. Both IDs are in the current official API documentation, but your account's access/billing is not verified until a real call succeeds.
+
+No key is required for Article 3, the concern wizard, historical changes, directories or local collection search. Missing configuration never produces a fake AI reply.
+
+## What changed in M2
+
+- Existing content now comes from a versioned registry, with source/review metadata and explicit primary-text evidence eligibility.
+- Ask Interciel uses OpenAI when configured, supports follow-ups and displays citations to the exact original passages.
+- The first AI scope is Article 3; unchecked explanations are excluded from its evidence. Broader Civic goals and all four permanent destinations remain intact.
+- Concern drafts stay local and are never automatically included in conversation requests.
+- Anthropic and Ollama remain extension options behind a provider interface; their Civic adapters are not yet implemented. Inherited Jarvis providers and all 105 tools remain preserved.
+
+See [Civic setup, architecture and test walkthrough](apps/civic/README.md), [M2 validation and limitations](docs/interciel_m2.md), and [inherited preservation baseline](docs/interciel_baseline.md).
 
 ## Verify
 
-From the repository root:
-
 ```sh
-python3 scripts/interciel_inventory.py --check
+.venv/bin/python scripts/interciel_inventory.py --check
+.venv/bin/python apps/civic/content_registry.py
 cd apps/civic
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-node --test tests/domain.test.js
+node --test tests/*.test.js
 ```
 
-The JavaScript test runner requires Node 22+. Node is only needed for those tests. The inventory must continue to show no inherited tool changes for this milestone. Its 105 tools are preserved in source; this does not mean all Windows-specific tools run on macOS.
+Node 22+ is needed only for the JavaScript tests. API requests are excluded from those tests. Once configured, an explicit live smoke suite is available with `python3 evaluate_chat.py --live` (up to seven billed requests).
 
-## What to try
-
-1. Explore all four permanent destinations on desktop and at 390 px / 320 px widths.
-2. Enter “What does equality mean?” in the homepage composer. It searches existing topics; it does not call an AI model. Try an unknown topic to see its honest coverage limit.
-3. Read Article 3, original text and authority context, and answer the reflection question.
-4. Complete a **fictional** concern, edit the generated account, review it and download it. Editing requires a fresh review; no report is sent.
-5. Switch destinations and return to the draft. Then clear the session and verify the draft and conversation disappear. Refresh also clears them.
-6. Check the historical law-change example and consultation directory filters.
-
-## Next backend decision
-
-Keep a provider-neutral boundary for later OpenAI, Anthropic and Ollama adapters. The founder's first preference is their OpenAI API, with `gpt-6-astra` or `gpt-6.1-sol` as candidate model names. These are **recorded preferences, not verified API availability or configured model IDs**. Verify the account's available API model IDs, evaluate source-grounded responses and select an explicit model before connecting it. Do not infer API access from model names displayed in the Codex app.
-
-No provider is connected in Civic at this milestone; no API keys are requested or added to frontend code. Future credentials belong in the separate backend. Voice is also disconnected. The orb visibly represents that future capability.
-
-Future branches can join the shared application shell when usable. Studio remains a separate private application with its own permissions and data. No empty branch switcher or public desktop-tool access has been introduced.
-
-## Checkpoints and provenance
-
-Local branch: `interciel/civic-foundation`. The first checkpoint, `10c37c8`, preserves the imported M1 frontend before redesign and its 105-tool inventory. The following M1.1 commit contains the new identity and entrance. No remote push or deployment was requested.
-
-The original logo was provided by the founder and is preserved unchanged at `apps/civic/public/assets/interciel-logo.png`. The earlier standalone frontend is left intact as a legacy copy. The inherited source license and notices remain in place.
-
-See [Civic details](apps/civic/README.md), [M1.1 validation](docs/interciel_m1_1.md), and [inherited test baseline](docs/interciel_baseline.md).
+The repository branch is `interciel/civic-foundation`. Earlier local checkpoints `10c37c8` and `b873108` preserve the imported baseline and simpler interface. The original sibling preview remains a legacy copy. The original logo and inherited license/notices remain intact. No remote push or deployment is included in this work.

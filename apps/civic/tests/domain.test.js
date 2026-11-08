@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DESTINATIONS, SOURCES, sourceUrl, emptyConcern, canContinue, routeIds, createDraft, escapeHTML } from '../public/assets/domain.js';
+import { DESTINATIONS, SOURCES, installContent, sourceUrl, emptyConcern, canContinue, routeIds, createDraft, escapeHTML } from '../public/assets/domain.js';
+
+const {readFile}=await import('node:fs/promises');
+installContent(JSON.parse(await readFile(new URL('../content/registry.json',import.meta.url),'utf8')));
 
 const ready = () => ({ ...emptyConcern(), adult: true, safe: 'yes', kind: 'unequal', context: 'housing', account: 'Fictional example: I want to understand my options.' });
 

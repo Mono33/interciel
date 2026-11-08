@@ -368,3 +368,14 @@ main{padding:26px 18px 35px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*:before,*:after{transition:none!important;animation:none!important}
 }
+.chat-modes{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.chat-readiness{font-size:12px;text-align:center;margin:0 auto 22px;max-width:560px}
+.answer-source{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;background:white;scroll-margin-top:130px}
+.answer-source summary{cursor:pointer;color:var(--purple);font-size:12px;font-weight:600}
+.answer-source blockquote{font-size:14px;line-height:1.7;margin:15px 0;padding-left:14px;white-space:normal}
+.citation-refs{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 16px}
+.citation-refs a{font-size:11px;color:var(--purple);border-bottom:1px solid var(--line)}
+.chat-error{padding:12px;background:#fff4e8;border-radius:8px;color:#76521f}
+.thinking{color:var(--purple)}
+.conversation{max-height:520px}
+@media(max-width:600px){.conversation{max-height:400px}.chat-readiness{font-size:11px}.chat-modes .filter-button{min-height:44px}}

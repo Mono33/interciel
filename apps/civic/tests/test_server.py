@@ -1,16 +1,20 @@
 """Exercise the real local HTTP boundary without a browser or personal data."""
 import http.client
+import json
+from settings import Settings
+from content_registry import ContentRegistry
+from conversation import ConversationService
 from contextlib import closing
 from http.server import ThreadingHTTPServer
 import threading
 import unittest
-from server import PreviewHandler
+from server import CivicServer
 
 
 class PreviewBoundaryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = ThreadingHTTPServer(('127.0.0.1', 0), PreviewHandler)
+        cls.server = CivicServer(('127.0.0.1', 0), ConversationService(ContentRegistry(), Settings(), None))
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
 
@@ -27,7 +31,7 @@ class PreviewBoundaryTests(unittest.TestCase):
             return response.status, dict(response.getheaders()), response.read()
 
     def test_public_app_and_assets_are_served(self):
-        for path in ['/', '/assets/app.js', '/assets/domain.js', '/assets/styles.css', '/assets/interciel-logo.png', '/health']:
+        for path in ['/', '/assets/app.js', '/assets/domain.js', '/assets/styles.css', '/assets/interciel-logo.png', '/assets/conversation.js', '/health', '/api/status', '/api/content']:
             with self.subTest(path=path):
                 status, headers, body = self.request(path)
                 self.assertEqual(status, 200)
@@ -35,7 +39,7 @@ class PreviewBoundaryTests(unittest.TestCase):
                 self.assertEqual(headers['Cache-Control'], 'no-store')
 
     def test_traversal_and_nonpublic_files_are_not_served(self):
-        for path in ['/server.py', '/.env', '/assets/../../server.py', '/assets/%2e%2e/%2e%2e/server.py', '/tests/test_server.py']:
+        for path in ['/server.py', '/.env', '/assets/../../server.py', '/assets/%2e%2e/%2e%2e/server.py', '/tests/test_server.py', '/content/registry.json', '/settings.py', '/providers.py']:
             with self.subTest(path=path):
                 self.assertEqual(self.request(path)[0], 404)
 

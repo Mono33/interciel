@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-11-08.1",
+  "jurisdiction": "IT",
+  "interfaceLanguage": "en",
+  "sources": {
+    "article3": {
+      "title": "Senato della Repubblica · Articolo 3",
+      "url": "https://www.senato.it/istituzione/la-costituzione/principi-fondamentali/articolo-3",
+      "jurisdiction": "IT",
+      "checkedAt": "2026-11-08",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "version": "1.0.0",
+      "status": "active",
+      "reviewDue": "2026-12-08",
+      "reviewer": null,
+      "language": "it",
+      "sourceType": "primary_law",
+      "sourceCheckStatus": "text_verified",
+      "checkMethod": "Senate official search index; text corroborated against Camera PDF page 7 (PDF page 15)",
+      "corroboratingUrl": "https://giovani.camera.it/public/documenti/CostituzioneRegolamento.pdf#page=15"
+    },
+    "environment": {
+      "title": "Gazzetta Ufficiale · L. cost. 11 febbraio 2022, n. 1",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2022/02/22/22G00019/sg",
+      "jurisdiction": "IT",
+      "checkedAt": "2026-11-07",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "version": "1.0.0",
+      "status": "active",
+      "reviewDue": "2026-12-08",
+      "reviewer": null,
+      "language": "it",
+      "sourceType": "primary_law",
+      "sourceCheckStatus": "located",
+      "checkMethod": "previous-milestone-check"
+    },
+    "unar": {
+      "title": "UNAR · Contact Center",
+      "url": "https://unar.pcm.gov.it/portale/contact-center",
+      "jurisdiction": "IT",
+      "checkedAt": "2026-11-07",
+      "checkMethod": "official-search-index",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "version": "1.0.0",
+      "status": "active",
+      "reviewDue": "2026-12-08",
+      "reviewer": null,
+      "language": "it",
+      "sourceType": "official_directory",
+      "sourceCheckStatus": "located"
+    },
+    "eu": {
+      "title": "European Commission · Have your say",
+      "url": "https://have-your-say.ec.europa.eu/",
+      "jurisdiction": "EU",
+      "checkedAt": "2026-11-07",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "version": "1.0.0",
+      "status": "active",
+      "reviewDue": "2026-12-08",
+      "reviewer": null,
+      "language": "en",
+      "sourceType": "official_directory",
+      "sourceCheckStatus": "located",
+      "checkMethod": "previous-milestone-check"
+    },
+    "italy": {
+      "title": "Governo italiano · Consultazione",
+      "url": "https://www.consultazione.gov.it/it/",
+      "jurisdiction": "IT",
+      "checkedAt": "2026-11-07",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "version": "1.0.0",
+      "status": "active",
+      "reviewDue": "2026-12-08",
+      "reviewer": null,
+      "language": "it",
+      "sourceType": "official_directory",
+      "sourceCheckStatus": "located",
+      "checkMethod": "previous-milestone-check"
+    },
+    "emergency": {
+      "title": "Ministero degli Affari Esteri · Servizio 112",
+      "url": "https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/assistenzaconsolare/servizio-112/",
+      "jurisdiction": "EU",
+      "checkedAt": "2026-11-07",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "version": "1.0.0",
+      "status": "active",
+      "reviewDue": "2026-12-08",
+      "reviewer": null,
+      "language": "en",
+      "sourceType": "official_directory",
+      "sourceCheckStatus": "located",
+      "checkMethod": "previous-milestone-check"
+    }
+  },
+  "chunks": [
+    {
+      "id": "article3-p1",
+      "sourceId": "article3",
+      "version": "1.0.0",
+      "kind": "primary_text",
+      "language": "it",
+      "locator": "Article 3, paragraph 1",
+      "text": "Tutti i cittadini hanno pari dignità sociale e sono eguali davanti alla legge, senza distinzione di sesso, di razza, di lingua, di religione, di opinioni politiche, di condizioni personali e sociali.",
+      "sha256": "267ac81e98d7c43459b1984e9dc8f857c3497703ccc3acbaa81b124397731803",
+      "aiUse": "primary_text",
+      "status": "active",
+      "effectiveFrom": "1948-01-01",
+      "effectiveTo": null
+    },
+    {
+      "id": "article3-p2",
+      "sourceId": "article3",
+      "version": "1.0.0",
+      "kind": "primary_text",
+      "language": "it",
+      "locator": "Article 3, paragraph 2",
+      "text": "È compito della Repubblica rimuovere gli ostacoli di ordine economico e sociale, che, limitando di fatto la libertà e l’eguaglianza dei cittadini, impediscono il pieno sviluppo della persona umana e l’effettiva partecipazione di tutti i lavoratori all’organizzazione politica, economica e sociale del Paese.",
+      "sha256": "b810f803bf9557c257f6b6c786762d55fb859c8e6dd879a8aec2e21f96a221c6",
+      "aiUse": "primary_text",
+      "status": "active",
+      "effectiveFrom": "1948-01-01",
+      "effectiveTo": null
+    }
+  ],
+  "articles": {
+    "article3": {
+      "id": "article3",
+      "version": "1.0.0",
+      "sourceIds": [
+        "article3"
+      ],
+      "language": "en",
+      "translationOf": null,
+      "status": "active",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "reviewer": null,
+      "effectiveFrom": "1948-01-01",
+      "effectiveTo": null,
+      "title": "Equality before the law. Opportunity in everyday life.",
+      "originalChunkIds": [
+        "article3-p1",
+        "article3-p2"
+      ],
+      "principles": [
+        {
+          "title": "Equal dignity and treatment",
+          "text": "The first paragraph establishes equal social dignity and equality before the law, and lists distinctions that must not undermine that equality."
+        },
+        {
+          "title": "Removing real-world barriers",
+          "text": "The second paragraph asks the Republic to remove economic and social obstacles that prevent freedom, equality and full participation."
+        }
+      ],
+      "limits": "It does not, by itself, determine whether a particular event was unlawful or which remedy applies. A constitutional principle and a case-specific legal assessment are different things.",
+      "authority": {
+        "title": "A principle and a public responsibility.",
+        "text": "Article 3 assigns the Republic a task: remove economic and social obstacles to freedom, equality and participation.",
+        "limits": "The article alone does not identify the procedure, authority or remedy for a particular incident. Those depend on the relevant rules and circumstances."
+      },
+      "reflection": {
+        "question": "Does Article 3 address only equal wording in the law?",
+        "explanation": "It also addresses economic and social obstacles to equality and participation."
+      },
+      "aiUse": "disabled"
+    }
+  },
+  "changes": [
+    {
+      "id": "environment",
+      "version": "1.0.0",
+      "sourceIds": [
+        "environment"
+      ],
+      "language": "en",
+      "translationOf": null,
+      "status": "active",
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "aiUse": "disabled",
+      "title": "Environmental protection in the Constitution.",
+      "summary": "Constitutional Law 1/2022 amended Articles 9 and 41 to address environmental protection. This entry demonstrates how Interciel will distinguish publication from entry into force.",
+      "lawDate": "2022-02-11",
+      "publishedAt": "2022-02-22",
+      "effectiveFrom": "2022-03-09",
+      "effectiveTo": null
+    }
+  ],
+  "concernRoutes": {
+    "unar": {
+      "id": "unar",
+      "version": "1.0.0",
+      "sourceIds": [
+        "unar"
+      ],
+      "language": "en",
+      "translationOf": null,
+      "status": "active",
+      "reviewStatus": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "aiUse": "disabled",
+      "title": "UNAR Contact Center",
+      "summary": "Information, orientation and support for people experiencing or witnessing discrimination.",
+      "limits": "An information and support contact is not automatically a formal police complaint. Check the service’s own scope and process."
+    }
+  },
+  "directories": [
+    {
+      "id": "eu",
+      "type": "EU",
+      "name": "Have your say",
+      "body": "Explore European Commission initiatives and opportunities to give feedback.",
+      "label": "European Commission",
+      "version": "1.0.0",
+      "sourceIds": [
+        "eu"
+      ],
+      "language": "en",
+      "translationOf": null,
+      "status": "active",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "reviewer": null,
+      "aiUse": "disabled"
+    },
+    {
+      "id": "italy",
+      "type": "IT",
+      "name": "Consultazione",
+      "body": "Explore the Italian government’s consultation directory and participation resources. Its homepage features older items; check dates on each opportunity.",
+      "label": "Italian government",
+      "version": "1.0.0",
+      "sourceIds": [
+        "italy"
+      ],
+      "language": "en",
+      "translationOf": null,
+      "status": "active",
+      "reviewStatus": "pending",
+      "reviewedAt": null,
+      "reviewer": null,
+      "aiUse": "disabled"
+    }
+  ]
+}
