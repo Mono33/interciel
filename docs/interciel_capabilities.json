@@ -1,0 +1,927 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "5be1c2de654d8f3b44c34c9234d971f6e9653d8a",
+  "tool_module_count": 46,
+  "registered_tool_count": 105,
+  "tool_modules": [
+    {
+      "path": "tools/__init__.py",
+      "sha256": "26862f1185523bbe56c28f0110618c845e8f1ecac1e93a41322e8cd36b5878c9"
+    },
+    {
+      "path": "tools/agenda.py",
+      "sha256": "2c736215701aab9f897e065333dd9c2962ea11f2686a4417f877c4da0d8c5cff"
+    },
+    {
+      "path": "tools/alexa.py",
+      "sha256": "c398d55686f7c841c929905be70112afc8350afba8ee91acb44aab4060735d5c"
+    },
+    {
+      "path": "tools/amaran.py",
+      "sha256": "2b31b95ce2ecb704a850f25aff5590188288f761e3cd1da4662dbf86cc07b5c7"
+    },
+    {
+      "path": "tools/appel_direct.py",
+      "sha256": "1a37320843c10d6c9f9ab58c7deb7f81ee8c08546446700f12122dcadf8f0cd0"
+    },
+    {
+      "path": "tools/appels.py",
+      "sha256": "c55be94654c8ce152f0e3d60c13a44b9527f334fa13693bae25516246bda1c94"
+    },
+    {
+      "path": "tools/apps.py",
+      "sha256": "56f6bf48f07da98520325bdadcc6a3d1724b276dcc9ab33910f50c62474f2784"
+    },
+    {
+      "path": "tools/astra_pc.py",
+      "sha256": "3e6c0675152e7600b095dbb32fb199e7cd311956dbc9af52a72aa407b69f0082"
+    },
+    {
+      "path": "tools/audio.py",
+      "sha256": "99d1287c58245a6c1ad5c00916cd77f2fd2a1e4d7105dceeb1c2c822bee0d112"
+    },
+    {
+      "path": "tools/brief.py",
+      "sha256": "61065405eee27fc850bb2cb193aa279e14565916c0541ed5970e926248ed42cd"
+    },
+    {
+      "path": "tools/budget.py",
+      "sha256": "424912069917b1d7450b345a017f17fa7c6522479b77bfabbaadf55a92131993"
+    },
+    {
+      "path": "tools/colis.py",
+      "sha256": "fe9111b708eabe7246da55de058280ea3e7436373b16226ab7ad630fd9880a1e"
+    },
+    {
+      "path": "tools/contenu.py",
+      "sha256": "286fc1685e81f344a14ae09430c8138d04e918cf0b3a333c1af0c606bf036c76"
+    },
+    {
+      "path": "tools/deleguer_a_hermes.py",
+      "sha256": "9ccd0168a5b7f0e9587a5535cefb35d4a113ca2c2698df3b0a18babc316c26be"
+    },
+    {
+      "path": "tools/discord_bot.py",
+      "sha256": "04dd373aa755526490ecb858bbe3e0d5f596ffbd7adfac08ca0b9cc677c388b4"
+    },
+    {
+      "path": "tools/ecran.py",
+      "sha256": "0393650094a4189d45e5765277f1d103ee35443d5d40335c7c1cd5f53c23c870"
+    },
+    {
+      "path": "tools/factures.py",
+      "sha256": "50144ee2250ffec052bfb8b39c2e8ff43b877be2f551813edece41f83308607f"
+    },
+    {
+      "path": "tools/finances.py",
+      "sha256": "968d0f91497ec7ab8c67f57182086a183a17ed818cac18788683fcae889b190d"
+    },
+    {
+      "path": "tools/gestes.py",
+      "sha256": "d1b42c4fa9e801abec3e5ba190e20bfde27230cb4f5cba32c9cd5b178e29eaf4"
+    },
+    {
+      "path": "tools/google_home.py",
+      "sha256": "fcaa4f67ae2be6f7c93adfba6c86a44401726c4796257e05a1c48f26703d01bb"
+    },
+    {
+      "path": "tools/instagram.py",
+      "sha256": "716114171855dd5de511b00c274ccd4e1444e6d4e23f25d4c68469a66d2cc9b2"
+    },
+    {
+      "path": "tools/loopstr.py",
+      "sha256": "f0bd3b16ac9ce1c31d7412fd27a3fd9800e36f53845cfea4888e8e5ec46c7201"
+    },
+    {
+      "path": "tools/lumieres.py",
+      "sha256": "2c5a7e5239a600e48bc685dca39384837791b5837715146f1dbf2ef908cf7e0f"
+    },
+    {
+      "path": "tools/mail.py",
+      "sha256": "36634d3f52220d6dc58c5296e3f250a7032610d5399b8939dd69858b5aa04ac9"
+    },
+    {
+      "path": "tools/media.py",
+      "sha256": "af8b6d638a70a47fb5b9bc0c1de1b9562fb32141301fbb6bbc6aab35c3ab8388"
+    },
+    {
+      "path": "tools/memoire.py",
+      "sha256": "5103873552b458a0afb45108eeb7110d262b9de1c1bb722e7240c4ffc9925960"
+    },
+    {
+      "path": "tools/meteo.py",
+      "sha256": "d8f1236f1e4d3ebeb7525dc9f2fa25db963a48abcf8eab110aecdbed388da421"
+    },
+    {
+      "path": "tools/modes.py",
+      "sha256": "9cb78cd2d336e18df8f0b0517fb970bc8e174d9199d5d8ad1d5b05e6d4a15465"
+    },
+    {
+      "path": "tools/musique.py",
+      "sha256": "0dbcedea47d10d8b29302a80dec36250c101de18ed86e07178080527ed1c8b53"
+    },
+    {
+      "path": "tools/navigateur.py",
+      "sha256": "713290dd21ff63ab1a8dbc8411d13553c408a687c33ae8fe0cc04a533550e474"
+    },
+    {
+      "path": "tools/notes.py",
+      "sha256": "3bb54b59db9303f6fe9f8652e9d4fe672b0e573a59a5c292692c8e6331a60f10"
+    },
+    {
+      "path": "tools/obs.py",
+      "sha256": "b1d3a464c9b3876f3fc83e737ff92265b4cf9c10e9ca9e725001b0ff8d11fb43"
+    },
+    {
+      "path": "tools/panneau.py",
+      "sha256": "3314472991b58a5ddba718ee7f8b4436c15dc37f8bc472f2ee1dd29c363a9e8b"
+    },
+    {
+      "path": "tools/personnalite.py",
+      "sha256": "39ca448c6be6e2b0c90faaba2b680a40c94fe936bebd4d7566f60df3ed93ddef"
+    },
+    {
+      "path": "tools/presence.py",
+      "sha256": "49f3ca56d8021785b14ba1c16d6092d8f440b87c8348b1cd5b32f53fae1259d0"
+    },
+    {
+      "path": "tools/reponses.py",
+      "sha256": "1b9ead269b3b19fc073a959f2e2aa6358b1e1344120565f02754204e925e8e92"
+    },
+    {
+      "path": "tools/reservation.py",
+      "sha256": "61a2f14635049484a5be7133a96e50ca7f00009c32ffc996b20d9b7a22ee65cb"
+    },
+    {
+      "path": "tools/scenes.py",
+      "sha256": "ac4b1eab42051aab3967b0061f7d11040b4fe469be9afc556e0105a58cd51e87"
+    },
+    {
+      "path": "tools/shop.py",
+      "sha256": "6fb221a27bfc8041fcb7e7468c6a8a3aa33cdd170b5607856ca5865a8e2888cd"
+    },
+    {
+      "path": "tools/souris.py",
+      "sha256": "a9c1707a7f5dca443164754775e457107d38e0b0415a218993102efbb57158c9"
+    },
+    {
+      "path": "tools/spotify.py",
+      "sha256": "c1bacd6ef104a040768fa51382e409db8eea5c4b8051d5855b7de5e3c3b6da31"
+    },
+    {
+      "path": "tools/stats.py",
+      "sha256": "ebccd3acbfa1563c8990bca6e2a75e38a5c873de02d4e3c2d47dd34b4c1d7860"
+    },
+    {
+      "path": "tools/suivi.py",
+      "sha256": "2ef884d29110b7d63d406a0ccfc59309a90a2f09ff09e30e0ae4ec262d12054b"
+    },
+    {
+      "path": "tools/systeme.py",
+      "sha256": "7f3a4de6068881089d6bb54838a33d6885558204c405f702b12ce948961c007a"
+    },
+    {
+      "path": "tools/temps.py",
+      "sha256": "5c310aeb8c2d8dc4bdd6994f810e80a028a5cd3a5c36bdcc03612398aa57484a"
+    },
+    {
+      "path": "tools/web.py",
+      "sha256": "284fbf37ce381e3a0bc8276651e6ed2e8cda4a87f7dc54a1c69f846747bbacc4"
+    }
+  ],
+  "capabilities": [
+    {
+      "path": "tools/agenda.py",
+      "function": "get_events",
+      "line": 202,
+      "nom": "get_events",
+      "lent": true
+    },
+    {
+      "path": "tools/agenda.py",
+      "function": "create_event",
+      "line": 294,
+      "nom": "create_event",
+      "confirmation": true
+    },
+    {
+      "path": "tools/agenda.py",
+      "function": "delete_event",
+      "line": 366,
+      "nom": "delete_event",
+      "confirmation": true
+    },
+    {
+      "path": "tools/alexa.py",
+      "function": "alexa_etat",
+      "line": 641,
+      "nom": "alexa_etat",
+      "lent": true
+    },
+    {
+      "path": "tools/alexa.py",
+      "function": "alexa_annoncer",
+      "line": 664,
+      "nom": "alexa_annoncer"
+    },
+    {
+      "path": "tools/alexa.py",
+      "function": "alexa_routine",
+      "line": 691,
+      "nom": "alexa_routine",
+      "confirmation": true
+    },
+    {
+      "path": "tools/alexa.py",
+      "function": "alexa_appareil",
+      "line": 724,
+      "nom": "alexa_appareil",
+      "lent": true
+    },
+    {
+      "path": "tools/alexa.py",
+      "function": "alexa_media",
+      "line": 749,
+      "nom": "alexa_media"
+    },
+    {
+      "path": "tools/amaran.py",
+      "function": "controler_amaran",
+      "line": 72,
+      "nom": "controler_amaran",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/appel_direct.py",
+      "function": "call_and_book",
+      "line": 350,
+      "nom": "call_and_book",
+      "confirmation": true,
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/appels.py",
+      "function": "call_with_message",
+      "line": 185,
+      "nom": "call_with_message",
+      "confirmation": true,
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/appels.py",
+      "function": "cout_appels",
+      "line": 297,
+      "nom": "cout_appels",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/apps.py",
+      "function": "launch_app",
+      "line": 189,
+      "nom": "launch_app"
+    },
+    {
+      "path": "tools/apps.py",
+      "function": "ajouter_app",
+      "line": 232,
+      "nom": "ajouter_app",
+      "confirmation": true
+    },
+    {
+      "path": "tools/astra_pc.py",
+      "function": "controle_pc_astra",
+      "line": 313,
+      "nom": "controle_pc_astra",
+      "confirmation": true,
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/audio.py",
+      "function": "sortie_audio",
+      "line": 62,
+      "nom": "sortie_audio",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/brief.py",
+      "function": "faire_brief",
+      "line": 17,
+      "nom": "faire_brief",
+      "lent": true
+    },
+    {
+      "path": "tools/budget.py",
+      "function": "mon_budget",
+      "line": 46,
+      "nom": "mon_budget",
+      "lent": true,
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/budget.py",
+      "function": "mode_routage",
+      "line": 89,
+      "nom": "mode_routage",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/colis.py",
+      "function": "suivi_colis",
+      "line": 233,
+      "nom": "suivi_colis",
+      "lent": true
+    },
+    {
+      "path": "tools/contenu.py",
+      "function": "chercher_inspiration",
+      "line": 43,
+      "nom": "chercher_inspiration",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/contenu.py",
+      "function": "generer_idees_contenu",
+      "line": 62,
+      "nom": "generer_idees_contenu",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/contenu.py",
+      "function": "generer_script",
+      "line": 87,
+      "nom": "generer_script",
+      "confirmation": true
+    },
+    {
+      "path": "tools/contenu.py",
+      "function": "lancer_ingestion_youtube",
+      "line": 120,
+      "nom": "lancer_ingestion_youtube",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/deleguer_a_hermes.py",
+      "function": "deleguer_a_hermes",
+      "line": 478,
+      "nom": "deleguer_a_hermes"
+    },
+    {
+      "path": "tools/deleguer_a_hermes.py",
+      "function": "taches_hermes",
+      "line": 497,
+      "nom": "taches_hermes"
+    },
+    {
+      "path": "tools/discord_bot.py",
+      "function": "get_mentions_summary",
+      "line": 122,
+      "nom": "get_mentions_summary",
+      "lent": true
+    },
+    {
+      "path": "tools/discord_bot.py",
+      "function": "get_channel_summary",
+      "line": 201,
+      "nom": "get_channel_summary",
+      "lent": true
+    },
+    {
+      "path": "tools/ecran.py",
+      "function": "capture_screen",
+      "line": 67,
+      "nom": "capture_screen",
+      "lent": true
+    },
+    {
+      "path": "tools/factures.py",
+      "function": "factures_statut",
+      "line": 36,
+      "nom": "factures_statut",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/finances.py",
+      "function": "importer_releve",
+      "line": 310,
+      "nom": "importer_releve",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/finances.py",
+      "function": "corriger_categorie",
+      "line": 351,
+      "nom": "corriger_categorie",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/finances.py",
+      "function": "detecter_abonnements",
+      "line": 374,
+      "nom": "detecter_abonnements",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/finances.py",
+      "function": "integrer_abonnements_detectes",
+      "line": 402,
+      "nom": "integrer_abonnements_detectes",
+      "confirmation": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/gestes.py",
+      "function": "controler_gestes",
+      "line": 146,
+      "nom": "controler_gestes"
+    },
+    {
+      "path": "tools/gestes.py",
+      "function": "lancer_calibration_gestes",
+      "line": 159,
+      "nom": "lancer_calibration_gestes"
+    },
+    {
+      "path": "tools/gestes.py",
+      "function": "lancer_demo_gestes",
+      "line": 173,
+      "nom": "lancer_demo_gestes",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/gestes.py",
+      "function": "lancer_mode_regard",
+      "line": 187,
+      "nom": "lancer_mode_regard",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/gestes.py",
+      "function": "quitter_mode_regard",
+      "line": 199,
+      "nom": "quitter_mode_regard",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/google_home.py",
+      "function": "google_home_etat",
+      "line": 96,
+      "nom": "google_home_etat",
+      "lent": true
+    },
+    {
+      "path": "tools/google_home.py",
+      "function": "google_home_allumer",
+      "line": 138,
+      "nom": "google_home_allumer",
+      "confirmation": true
+    },
+    {
+      "path": "tools/google_home.py",
+      "function": "google_home_luminosite",
+      "line": 171,
+      "nom": "google_home_luminosite",
+      "confirmation": true
+    },
+    {
+      "path": "tools/instagram.py",
+      "function": "instagram_resume",
+      "line": 279,
+      "nom": "instagram_resume",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/instagram.py",
+      "function": "rafraichir_instagram",
+      "line": 323,
+      "nom": "rafraichir_instagram",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/loopstr.py",
+      "function": "get_deadlines",
+      "line": 116,
+      "nom": "get_deadlines",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/lumieres.py",
+      "function": "allumer_lumiere",
+      "line": 121,
+      "nom": "allumer_lumiere",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/lumieres.py",
+      "function": "regler_luminosite",
+      "line": 153,
+      "nom": "regler_luminosite",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/lumieres.py",
+      "function": "changer_couleur",
+      "line": 193,
+      "nom": "changer_couleur",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/mail.py",
+      "function": "lire_mails",
+      "line": 76,
+      "nom": "lire_mails",
+      "lent": true
+    },
+    {
+      "path": "tools/mail.py",
+      "function": "lire_mail",
+      "line": 129,
+      "nom": "lire_mail",
+      "lent": true
+    },
+    {
+      "path": "tools/mail.py",
+      "function": "preparer_mail",
+      "line": 175,
+      "nom": "preparer_mail"
+    },
+    {
+      "path": "tools/mail.py",
+      "function": "envoyer_mail",
+      "line": 207,
+      "nom": "envoyer_mail",
+      "confirmation": true
+    },
+    {
+      "path": "tools/mail.py",
+      "function": "mettre_a_la_corbeille",
+      "line": 247,
+      "nom": "mettre_a_la_corbeille",
+      "confirmation": true
+    },
+    {
+      "path": "tools/media.py",
+      "function": "lire_netflix",
+      "line": 247,
+      "nom": "lire_netflix",
+      "lent": true
+    },
+    {
+      "path": "tools/memoire.py",
+      "function": "remember",
+      "line": 48,
+      "nom": "remember"
+    },
+    {
+      "path": "tools/memoire.py",
+      "function": "recall",
+      "line": 80,
+      "nom": "recall"
+    },
+    {
+      "path": "tools/memoire.py",
+      "function": "forget",
+      "line": 111,
+      "nom": "forget"
+    },
+    {
+      "path": "tools/meteo.py",
+      "function": "meteo",
+      "line": 81,
+      "nom": "meteo",
+      "mcp_expose": true,
+      "lent": true
+    },
+    {
+      "path": "tools/modes.py",
+      "function": "activer_mode",
+      "line": 87,
+      "nom": "activer_mode",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/musique.py",
+      "function": "identifier_musique",
+      "line": 213,
+      "nom": "identifier_musique",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/musique.py",
+      "function": "identifier_musique_fichier",
+      "line": 236,
+      "nom": "identifier_musique_fichier",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/musique.py",
+      "function": "derniere_musique",
+      "line": 252,
+      "nom": "derniere_musique",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/navigateur.py",
+      "function": "browser_open",
+      "line": 251,
+      "nom": "browser_open"
+    },
+    {
+      "path": "tools/navigateur.py",
+      "function": "browser_current_page",
+      "line": 292,
+      "nom": "browser_current_page",
+      "lent": true
+    },
+    {
+      "path": "tools/navigateur.py",
+      "function": "browser_tabs",
+      "line": 328,
+      "nom": "browser_tabs"
+    },
+    {
+      "path": "tools/navigateur.py",
+      "function": "browser_close_tabs",
+      "line": 393,
+      "nom": "browser_close_tabs",
+      "confirmation": true
+    },
+    {
+      "path": "tools/navigateur.py",
+      "function": "browser_interact",
+      "line": 440,
+      "nom": "browser_interact",
+      "lent": true,
+      "confirmation": true
+    },
+    {
+      "path": "tools/notes.py",
+      "function": "sortir_idee",
+      "line": 92,
+      "nom": "sortir_idee",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/notes.py",
+      "function": "notes_du_jour",
+      "line": 107,
+      "nom": "notes_du_jour",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/notes.py",
+      "function": "noter",
+      "line": 136,
+      "nom": "noter",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/obs.py",
+      "function": "start_stream",
+      "line": 43,
+      "nom": "start_stream",
+      "confirmation": true
+    },
+    {
+      "path": "tools/obs.py",
+      "function": "stop_stream",
+      "line": 58,
+      "nom": "stop_stream",
+      "confirmation": true
+    },
+    {
+      "path": "tools/obs.py",
+      "function": "start_record",
+      "line": 73,
+      "nom": "start_record",
+      "confirmation": true
+    },
+    {
+      "path": "tools/obs.py",
+      "function": "stop_record",
+      "line": 87,
+      "nom": "stop_record",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/obs.py",
+      "function": "switch_scene",
+      "line": 108,
+      "nom": "switch_scene"
+    },
+    {
+      "path": "tools/obs.py",
+      "function": "save_replay",
+      "line": 138,
+      "nom": "save_replay"
+    },
+    {
+      "path": "tools/panneau.py",
+      "function": "ouvrir_panneau",
+      "line": 23,
+      "nom": "ouvrir_panneau",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/personnalite.py",
+      "function": "changer_personnalite",
+      "line": 22,
+      "nom": "changer_personnalite"
+    },
+    {
+      "path": "tools/presence.py",
+      "function": "detection_presence",
+      "line": 106,
+      "nom": "detection_presence"
+    },
+    {
+      "path": "tools/reponses.py",
+      "function": "afficher_reponses",
+      "line": 36,
+      "nom": "afficher_reponses",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/reponses.py",
+      "function": "afficher_reponse",
+      "line": 51,
+      "nom": "afficher_reponse",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/reponses.py",
+      "function": "mode_silencieux_visuel",
+      "line": 74,
+      "nom": "mode_silencieux_visuel",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/reponses.py",
+      "function": "reglage_overlay",
+      "line": 103,
+      "nom": "reglage_overlay",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/reservation.py",
+      "function": "book_appointment",
+      "line": 290,
+      "nom": "book_appointment",
+      "lent": true,
+      "confirmation": true
+    },
+    {
+      "path": "tools/reservation.py",
+      "function": "confirmer_reservation",
+      "line": 357,
+      "nom": "confirmer_reservation",
+      "confirmation": true
+    },
+    {
+      "path": "tools/scenes.py",
+      "function": "eteindre_tout",
+      "line": 225,
+      "nom": "eteindre_tout",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/shop.py",
+      "function": "commandes_shop",
+      "line": 188,
+      "nom": "commandes_shop",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/souris.py",
+      "function": "cliquer_ecran",
+      "line": 134,
+      "nom": "cliquer_ecran",
+      "confirmation": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/spotify.py",
+      "function": "lancer_spotify",
+      "line": 460,
+      "nom": "lancer_spotify",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/spotify.py",
+      "function": "controler_spotify",
+      "line": 567,
+      "nom": "controler_spotify",
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/spotify.py",
+      "function": "ajouter_a_playlist",
+      "line": 647,
+      "nom": "ajouter_a_playlist",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/spotify.py",
+      "function": "lire_spotify",
+      "line": 692,
+      "nom": "lire_spotify",
+      "lent": true,
+      "mcp_expose": false
+    },
+    {
+      "path": "tools/stats.py",
+      "function": "get_system_stats",
+      "line": 18,
+      "nom": "get_system_stats",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/suivi.py",
+      "function": "nouvelle_idee_video",
+      "line": 234,
+      "nom": "nouvelle_idee_video"
+    },
+    {
+      "path": "tools/suivi.py",
+      "function": "changer_statut_contenu",
+      "line": 274,
+      "nom": "changer_statut_contenu"
+    },
+    {
+      "path": "tools/suivi.py",
+      "function": "ou_j_en_suis",
+      "line": 301,
+      "nom": "ou_j_en_suis",
+      "lent": true
+    },
+    {
+      "path": "tools/suivi.py",
+      "function": "etat_contenus",
+      "line": 341,
+      "nom": "etat_contenus",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/systeme.py",
+      "function": "ouvrir_application",
+      "line": 49,
+      "nom": "ouvrir_application"
+    },
+    {
+      "path": "tools/systeme.py",
+      "function": "controler_media",
+      "line": 117,
+      "nom": "controler_media"
+    },
+    {
+      "path": "tools/systeme.py",
+      "function": "regler_volume",
+      "line": 151,
+      "nom": "regler_volume"
+    },
+    {
+      "path": "tools/systeme.py",
+      "function": "eteindre_pc",
+      "line": 184,
+      "nom": "eteindre_pc",
+      "confirmation": true
+    },
+    {
+      "path": "tools/systeme.py",
+      "function": "annuler_extinction",
+      "line": 214,
+      "nom": "annuler_extinction"
+    },
+    {
+      "path": "tools/temps.py",
+      "function": "heure_et_date",
+      "line": 14,
+      "nom": "heure_et_date",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/temps.py",
+      "function": "lancer_minuteur",
+      "line": 41,
+      "nom": "lancer_minuteur",
+      "mcp_expose": true
+    },
+    {
+      "path": "tools/web.py",
+      "function": "chercher_web",
+      "line": 17,
+      "nom": "chercher_web",
+      "lent": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "interciel-civic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interciel Civic & Rights local frontend baseline",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "engines": { "node": ">=22" }
+}
