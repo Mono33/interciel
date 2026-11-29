@@ -1,0 +1,17 @@
+{
+  "title": "De l’intelligence artificielle à l’intelligence vibratoire",
+  "author": "Louis Mono",
+  "language": "fr",
+  "targetMinutes": 5,
+  "maxQuestions": 4,
+  "source": {"url": "https://www.louismono.com/en/literature", "checkedAt": "2026-11-28", "facts": "Le site de l’auteur présente ce livre en français, publié en 2023."},
+  "scope": "Le texte intégral du livre n’a pas été fourni. Les questions sont des propositions éditoriales à partir du titre, pas un résumé du livre. La conversation ChatGPT privée n’a pas pu être consultée.",
+  "intro": "Bienvenue dans Interciel Studio. Je suis Jarvis, votre interlocuteur à voix synthétique. Aujourd’hui, Louis Mono nous présente son livre, De l’intelligence artificielle à l’intelligence vibratoire.",
+  "questions": [
+    "Louis, quand vous parlez d’intelligence vibratoire, que voulez-vous dire, avec vos propres mots ?",
+    "Quel exemple concret aiderait une personne qui découvre cette idée à la comprendre ?",
+    "Quelle place donnez-vous à la métaphore, à l’expérience personnelle et aux faits vérifiables dans cette réflexion ?",
+    "Quelle question aimeriez-vous que le lecteur garde en tête après avoir refermé ce livre ?"
+  ],
+  "closing": "Merci Louis pour cet échange. Ceci était un premier entretien d’Interciel Studio. Vous pouvez maintenant réécouter vos prises et choisir ce que vous souhaitez partager."
+}

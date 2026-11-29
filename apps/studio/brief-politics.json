@@ -1,0 +1,37 @@
+{
+  "title": "IA, pouvoir et choix de société",
+  "author": "Louis Mono",
+  "language": "fr",
+  "targetMinutes": 8,
+  "maxQuestions": 6,
+  "source": {
+    "url": "https://www.louismono.com/en/literature",
+    "checkedAt": "2026-11-28",
+    "facts": "Le site de l’auteur présente ce livre en français, publié en 2023."
+  },
+  "scope": "Second entretien autour du livre de Louis Mono, à sa demande : conséquences politiques et sociales de l’IA. Le manuscrit n’est pas fourni. Les questions ne prêtent aucune thèse à l’auteur. Distinguer son analyse, les faits sourcés et les scénarios futurs; examiner les contre-arguments sans imposer une position politique.",
+  "intro": "Bienvenue dans Interciel Studio. Je suis Jarvis, à voix synthétique. Louis Mono prolonge aujourd’hui la réflexion autour de son livre, De l’intelligence artificielle à l’intelligence vibratoire. Nous parlons de pouvoir, de décisions collectives et de l’avenir que nous voulons construire.",
+  "questions": [
+    "Louis, en prolongeant la réflexion de votre livre, quelle décision importante de notre vie collective devrait, selon vous, rester sous responsabilité humaine, même si une IA pouvait la prendre plus efficacement ?",
+    "Quand une administration ou une entreprise s’appuie sur une IA pour décider, quels moyens concrets devrait avoir une personne pour comprendre et contester cette décision ?",
+    "Dans les usages actuels de l’IA, quel problème politique vous préoccupe le plus ? Sur quel exemple précis fondez-vous votre critique ?",
+    "Comment répartir le pouvoir entre les entreprises qui développent l’IA, les gouvernements qui la réglementent et les citoyens qui en subissent ou en reçoivent les effets ?",
+    "Les centres de données mobilisent de l’électricité, des infrastructures et des investissements. Comment décider collectivement quels usages de l’IA justifient ces ressources, et qui doit en payer le coût ?",
+    "Si vous pouviez proposer une seule mesure pour que l’IA renforce notre autonomie dans les prochaines années, laquelle choisiriez-vous, et quel risque ou compromis faudrait-il accepter ?"
+  ],
+  "closing": "Merci Louis. Cet entretien ouvre une discussion sur l’IA et nos choix collectifs. Les opinions exprimées sont celles de leur auteur; les sources de contexte sont disponibles dans le Studio. Vous pouvez maintenant relire vos réponses et préparer votre copie d’écoute.",
+  "sources": [
+    {
+      "title": "Commission européenne — gouvernance et application de l’AI Act",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-governance-and-enforcement",
+      "checkedAt": "2026-11-28",
+      "note": "Contexte institutionnel européen; vérifier les règles et calendriers avant toute affirmation juridique précise."
+    },
+    {
+      "title": "IEA — Key Questions on Energy and AI (2026)",
+      "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+      "checkedAt": "2026-11-28",
+      "note": "Contexte sur les infrastructures, la demande électrique et les incertitudes des projections. Aucun chiffre n’est imposé dans les questions."
+    }
+  ]
+}
