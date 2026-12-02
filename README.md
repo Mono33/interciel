@@ -14,7 +14,6 @@ Le développement avance par prototypes locaux, testables dans le navigateur. **
 | --- | --- |
 | **Interciel Studio** | Entretiens en français, enregistrement de la voix, questions préparées ou relances générées, transcription, relecture et export audio. |
 | **Civic & Rights** | Connaître la loi, soulever une préoccupation, consulter les changements de loi et les consultations publiques. Première conversation avec sources centrée sur l’article 3 de la Constitution italienne. |
-| **Moteur hérité Jarvis** | Assistant vocal et outils existants conservés pour une adaptation progressive. Ils ne sont pas tous intégrés aux nouvelles applications. |
 
 Ces applications sont des **prototypes locaux**, pas encore une plateforme publique de production. Les fonctions et les limites de chaque application sont détaillées dans leurs guides.
 
@@ -55,26 +54,6 @@ Enregistrer une réponse la sauvegarde, sans l’approuver automatiquement. Dans
 
 Le nombre de questions appartient à chaque entretien : un essai de deux questions est distinct du pilote politique de six questions. Les prises originales sont conservées ; les approbations audio et les relectures du texte sont suivies séparément.
 
-## Structure et développement
+## Documentation
 
-- [`apps/studio/`](apps/studio/README.md) : espace de création et d’entretien.
-- [`apps/civic/`](apps/civic/README.md) : application Civic & Rights.
-- [`INTERCIEL.md`](INTERCIEL.md) : notes de développement Civic et commandes de vérification.
-- [`docs/interciel_baseline.md`](docs/interciel_baseline.md) : inventaire et préservation du socle hérité.
-- `core/`, `jarvis/`, `tools/`, `desktop_agent/` et les autres modules hérités : fonctionnalités conservées, à adapter selon les besoins du projet.
-
-Vérifier la préservation des **105 outils hérités** :
-
-```sh
-.venv/bin/python scripts/interciel_inventory.py --check
-```
-
-Les secrets et les données privées des entretiens restent dans les fichiers locaux ignorés par Git. Ils ne doivent pas être ajoutés au code, aux captures ou aux commits. Un mode fournisseur distant transmet les données nécessaires à la fonction choisie ; le mode local et le mode OpenAI restent distincts.
-
-## Origine et documentation héritée
-
-Interciel est construit à partir de [jarvis-assistant-vocal de sosoj92](https://github.com/sosoj92/jarvis-assistant-vocal). Le nom de l’entreprise et des nouvelles applications est Interciel ; « Jarvis » reste utilisé pour identifier le moteur d’origine et ses références techniques.
-
-Les anciens guides complets sont conservés : [guide Jarvis en français](README.jarvis.fr.md) · [guide Jarvis en anglais](README.jarvis.en.md). Ils décrivent le projet hérité et ses propres prérequis, notamment Windows ; ils ne constituent pas les commandes de lancement des applications Interciel.
-
-La [licence MIT et la notice de copyright d’origine](LICENSE) sont conservées. Les dépendances et modèles peuvent avoir leurs propres licences ; voir notamment les [notices Studio](apps/studio/THIRD_PARTY.md).
+[Guide Interciel Studio](apps/studio/README.md) · [Guide Civic & Rights](apps/civic/README.md) · [Notes de développement](INTERCIEL.md) · [Licence](LICENSE) · [Crédits des voix et modèles](apps/studio/THIRD_PARTY.md)
